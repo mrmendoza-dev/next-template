@@ -1,6 +1,6 @@
 "use client";
 
-import { Home, MessageCircle, Settings, User } from "lucide-react";
+import { Home, ListChecks, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -29,26 +29,8 @@ const menuGroups = [
 	{
 		label: "Core",
 		items: [
-			{
-				title: "Home",
-				url: "/",
-				icon: Home,
-			},
-			{
-				title: "Chat",
-				url: "/chat",
-				icon: MessageCircle,
-			},
-		],
-	},
-	{
-		label: "Account",
-		items: [
-			{
-				title: "Profile",
-				url: "/profile",
-				icon: User,
-			},
+			{ title: "Home", url: "/", icon: Home },
+			{ title: "Examples", url: "/examples", icon: ListChecks },
 		],
 	},
 ];

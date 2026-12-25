@@ -11,6 +11,8 @@ import { z } from "zod";
 const envSchema = z.object({
 	/** Public address of the site, used for absolute links in metadata. */
 	SITE_URL: z.url().default("http://localhost:3000"),
+	/** Postgres connection string. The app runs without one. */
+	DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }).optional(),
 	/** Separate API origin for browser calls. Unset means same origin. */
 	NEXT_PUBLIC_API_URL: z.url().optional(),
 });

@@ -1,42 +1,52 @@
 {
-	"version": "6",
-	"dialect": "sqlite",
-	"id": "a4f45027-cc5b-44a1-b20c-6fd587a73dda",
+	"id": "be8cbdf2-171e-46b9-a5d1-14b98d1dc5b1",
 	"prevId": "00000000-0000-0000-0000-000000000000",
+	"version": "7",
+	"dialect": "postgresql",
 	"tables": {
-		"examples": {
+		"public.examples": {
 			"name": "examples",
+			"schema": "",
 			"columns": {
 				"id": {
 					"name": "id",
-					"type": "integer",
+					"type": "uuid",
 					"primaryKey": true,
 					"notNull": true,
-					"autoincrement": true
+					"default": "gen_random_uuid()"
 				},
 				"label": {
 					"name": "label",
 					"type": "text",
 					"primaryKey": false,
+					"notNull": true
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
 					"notNull": true,
-					"autoincrement": false
+					"default": "now()"
 				}
 			},
 			"indexes": {},
 			"foreignKeys": {},
 			"compositePrimaryKeys": {},
 			"uniqueConstraints": {},
-			"checkConstraints": {}
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": true
 		}
 	},
-	"views": {},
 	"enums": {},
+	"schemas": {},
+	"sequences": {},
+	"roles": {},
+	"policies": {},
+	"views": {},
 	"_meta": {
+		"columns": {},
 		"schemas": {},
-		"tables": {},
-		"columns": {}
-	},
-	"internal": {
-		"indexes": {}
+		"tables": {}
 	}
 }

@@ -1,14 +1,12 @@
+import { existsSync } from "node:fs";
 import { defineConfig } from "drizzle-kit";
-import { join } from "path";
 
-const dbPath = process.env.DATABASE_PATH ?? "data/dev.db";
-const resolved = dbPath.startsWith("/") ? dbPath : join(process.cwd(), dbPath);
+// Next loads .env.local by itself; Drizzle Kit doesn't.
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 export default defineConfig({
 	schema: "./src/lib/db/schema.ts",
 	out: "./drizzle",
-	dialect: "sqlite",
-	dbCredentials: {
-		url: `file:${resolved}`,
-	},
+	dialect: "postgresql",
+	dbCredentials: { url: process.env.DATABASE_URL ?? "" },
 });

@@ -23,9 +23,6 @@
 # production
 /build
 
-# local sqlite
-/data/
-
 # misc
 .DS_Store
 *.pem

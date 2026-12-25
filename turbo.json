@@ -1,11 +1,12 @@
 {
 	"$schema": "https://turbo.build/schema.json",
-	"globalEnv": ["SITE_URL", "NEXT_PUBLIC_API_URL"],
+	"globalEnv": ["DATABASE_URL", "SITE_URL", "NEXT_PUBLIC_API_URL"],
 	"tasks": {
 		"lint": {},
+		"typecheck": {},
 		"test": {},
 		"build": {
-			"dependsOn": ["lint", "test"],
+			"dependsOn": ["lint", "typecheck", "test"],
 			"outputs": [".next/**", "!.next/cache/**"]
 		}
 	}
