@@ -1,39 +1,39 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { HomeView } from "@/components/home/HomeView";
 
-const jsonResponse = (body: unknown) =>
-	Promise.resolve(new Response(JSON.stringify(body), { status: 200 }));
-
-beforeEach(() => {
-	vi.stubGlobal(
-		"fetch",
-		vi.fn((url: string) => {
-			if (url.includes("/api/v1/health")) {
-				return jsonResponse({ status: "ok" });
+const renderHome = () =>
+	render(
+		<QueryClientProvider
+			client={
+				new QueryClient({ defaultOptions: { queries: { retry: false } } })
 			}
-			if (url.includes("/api/v1/examples")) {
-				return jsonResponse([]);
-			}
-			return Promise.reject(new Error(`Unhandled fetch: ${url}`));
-		}),
+		>
+			<HomeView />
+		</QueryClientProvider>,
 	);
+
+afterEach(() => {
+	vi.unstubAllGlobals();
 });
 
 describe("HomeView", () => {
-	it("surfaces API health via TanStack Query", async () => {
-		const queryClient = new QueryClient();
-		render(
-			<QueryClientProvider client={queryClient}>
-				<HomeView />
-			</QueryClientProvider>,
+	it("shows the API status", async () => {
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(async () => Response.json({ status: "ok" })),
 		);
+		renderHome();
+		expect(await screen.findByText("API: ok")).toBeInTheDocument();
+	});
 
-		await waitFor(() => {
-			expect(screen.getByTestId("api-health-status")).toHaveTextContent(
-				"API: ok",
-			);
-		});
+	it("says so when the API can't be reached", async () => {
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(async () => new Response(null, { status: 500 })),
+		);
+		renderHome();
+		expect(await screen.findByText("API: unreachable")).toBeInTheDocument();
 	});
 });

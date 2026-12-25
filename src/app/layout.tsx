@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ErrorBoundary } from "@/components/feedback/ErrorBoundary";
 import { Providers } from "@/contexts/Providers";
+import { env } from "@/env";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/config";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "Next template",
-	description: "Next.js App Router + shadcn/ui + Drizzle",
+	metadataBase: new URL(env.SITE_URL),
+	title: { default: APP_NAME, template: `%s | ${APP_NAME}` },
+	description: APP_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -31,9 +33,7 @@ export default function RootLayout({
 			suppressHydrationWarning
 		>
 			<body className="min-h-full flex flex-col bg-background text-foreground">
-				<Providers>
-					<ErrorBoundary label="Root ErrorBoundary">{children}</ErrorBoundary>
-				</Providers>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);

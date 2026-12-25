@@ -4,24 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
-import { cn } from "@/lib/utils";
+import { APP_NAME } from "@/lib/config";
 
 export const Navbar = ({ className }: { className?: string }) => {
-	const { sidebarOpen, setSidebarOpen } = useApplicationContext();
-
 	return (
-		<nav className={cn("", className)}>
+		<header className={className}>
 			<div className="flex justify-between h-full items-center gap-4">
 				<div className="flex items-center gap-2">
-					<SidebarTrigger
-						className="text-foreground p-4"
-						onClick={() => setSidebarOpen(!sidebarOpen)}
-					/>
-					<Link
-						href="/"
-						className="flex items-center justify-between gap-2 logo-test"
-					>
+					<SidebarTrigger className="text-foreground p-4" />
+					<Link href="/" className="flex items-center justify-between gap-2">
 						<Image
 							src="/images/logo.svg"
 							width={32}
@@ -30,7 +21,7 @@ export const Navbar = ({ className }: { className?: string }) => {
 							alt=""
 						/>
 						<span className="self-center text-base sm:text-lg font-semibold whitespace-nowrap dark:text-white text-black">
-							AppName
+							{APP_NAME}
 						</span>
 					</Link>
 				</div>
@@ -38,6 +29,6 @@ export const Navbar = ({ className }: { className?: string }) => {
 					<ThemeToggle />
 				</div>
 			</div>
-		</nav>
+		</header>
 	);
 };

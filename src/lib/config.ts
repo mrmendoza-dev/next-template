@@ -3,6 +3,10 @@
  * unless a symbol is documented otherwise).
  */
 
+/** Shown in the navbar and page titles. Rename these first. */
+export const APP_NAME = "AppName";
+export const APP_DESCRIPTION = "Next.js App Router + shadcn/ui + Drizzle";
+
 /** Current REST API version path prefix (no trailing slash). */
 export const API_V1_PREFIX = "/api/v1" as const;
 
@@ -16,7 +20,7 @@ export const getPublicApiOrigin = (): string =>
 		: "";
 
 export const hasExplicitApiOrigin = (): boolean =>
-	Boolean(getPublicApiOrigin().length > 0);
+	getPublicApiOrigin().length > 0;
 
 /**
  * Full URL for a path beginning with `/`, e.g. `/api/v1/health`.
