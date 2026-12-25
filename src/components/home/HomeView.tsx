@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { DevErrorTriggers } from "@/components/dev/DevErrorTrigger";
 import {
 	API_V1_PREFIX,
 	hasExplicitApiOrigin,
@@ -61,8 +60,6 @@ export const HomeView = () => {
 					Next.js + Drizzle + React 19 + Tailwind v4
 				</p>
 			</header>
-
-			{process.env.NODE_ENV === "development" ? <DevErrorTriggers /> : null}
 
 			<section
 				className="rounded-xl border bg-card text-card-foreground shadow p-6 space-y-4"

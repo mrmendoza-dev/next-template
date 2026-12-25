@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ErrorBoundary } from "@/components/feedback/ErrorBoundary";
 import { Providers } from "@/contexts/Providers";
 import "./globals.css";
 
@@ -31,9 +30,7 @@ export default function RootLayout({
 			suppressHydrationWarning
 		>
 			<body className="min-h-full flex flex-col bg-background text-foreground">
-				<Providers>
-					<ErrorBoundary label="Root ErrorBoundary">{children}</ErrorBoundary>
-				</Providers>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);

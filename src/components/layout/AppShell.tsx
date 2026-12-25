@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from "react";
 import { Toaster } from "sonner";
-import { ErrorBoundary } from "@/components/feedback/ErrorBoundary";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { Navbar } from "@/components/layout/Navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -37,20 +36,18 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
 
 	return (
 		<div className="flex min-h-dvh w-full flex-col overflow-hidden">
-			<ErrorBoundary label="AppShell ErrorBoundary">
-				<SidebarProvider
-					className="w-full"
-					open={sidebarOpen}
-					onOpenChange={setSidebarOpen}
-					style={
-						{
-							"--sidebar-width": "10rem",
-						} as CSSProperties
-					}
-				>
-					<ShellLayout>{children}</ShellLayout>
-				</SidebarProvider>
-			</ErrorBoundary>
+			<SidebarProvider
+				className="w-full"
+				open={sidebarOpen}
+				onOpenChange={setSidebarOpen}
+				style={
+					{
+						"--sidebar-width": "10rem",
+					} as CSSProperties
+				}
+			>
+				<ShellLayout>{children}</ShellLayout>
+			</SidebarProvider>
 			<Toaster
 				className="Toaster-style"
 				position="top-right"
