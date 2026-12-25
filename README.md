@@ -71,20 +71,20 @@ Serves the production build (default port **3000**, or `PORT`).
 
 ## Scripts
 
-| Script | Description |
-| ------ | ----------- |
-| `bun run dev` | Next.js dev server |
-| `bun run build` | Production build |
-| `bun run start` | Run production server (after `build`) |
-| `bun run test` | Vitest once |
-| `bun run test:watch` | Vitest watch mode |
-| `bun run lint` / `lint:fix` | Biome check / write |
-| `bun run format` | Biome format |
-| `bun run check` | `biome ci` |
-| `bun run ci` | Turbo: `lint`, `test`, `build` |
-| `bun run db:generate` | Drizzle Kit: generate SQL from schema |
-| `bun run db:migrate` | Apply migrations via `scripts/migrate.ts` (Bun + `bun:sqlite`) |
-| `bun run db:push` / `db:studio` | Drizzle Kit (inspect/push against `drizzle.config.ts`) |
+| Script                          | Description                                                    |
+| ------------------------------- | -------------------------------------------------------------- |
+| `bun run dev`                   | Next.js dev server                                             |
+| `bun run build`                 | Production build                                               |
+| `bun run start`                 | Run production server (after `build`)                          |
+| `bun run test`                  | Vitest once                                                    |
+| `bun run test:watch`            | Vitest watch mode                                              |
+| `bun run lint` / `lint:fix`     | Biome check / write                                            |
+| `bun run format`                | Biome format                                                   |
+| `bun run check`                 | `biome ci`                                                     |
+| `bun run ci`                    | Turbo: `lint`, `test`, `build`                                 |
+| `bun run db:generate`           | Drizzle Kit: generate SQL from schema                          |
+| `bun run db:migrate`            | Apply migrations via `scripts/migrate.ts` (Bun + `bun:sqlite`) |
+| `bun run db:push` / `db:studio` | Drizzle Kit (inspect/push against `drizzle.config.ts`)         |
 
 ## Project structure
 
@@ -127,10 +127,10 @@ next-template/
 
 ## Environment variables
 
-| Variable | Description | Required |
-| -------- | ----------- | -------- |
-| `DATABASE_PATH` | SQLite file path (migrate script + Drizzle Kit) | No (default `data/dev.db`) |
-| `NEXT_PUBLIC_API_URL` | Absolute API origin for browser calls; if unset, use same-origin paths | No |
+| Variable              | Description                                                            | Required                   |
+| --------------------- | ---------------------------------------------------------------------- | -------------------------- |
+| `DATABASE_PATH`       | SQLite file path (migrate script + Drizzle Kit)                        | No (default `data/dev.db`) |
+| `NEXT_PUBLIC_API_URL` | Absolute API origin for browser calls; if unset, use same-origin paths | No                         |
 
 ## Tech stack
 
