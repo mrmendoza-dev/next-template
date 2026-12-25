@@ -1,10 +1,10 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { Toaster } from "sonner";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { Navbar } from "@/components/layout/Navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/sonner";
 import { useApplicationContext } from "@/contexts/ApplicationContext";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +36,12 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
 
 	return (
 		<div className="flex min-h-dvh w-full flex-col overflow-hidden">
+			<a
+				href="#main-content"
+				className="sr-only z-[60] rounded-md bg-background px-4 py-2 text-foreground ring-2 ring-ring focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+			>
+				Skip to content
+			</a>
 			<SidebarProvider
 				className="w-full"
 				open={sidebarOpen}
@@ -49,7 +55,6 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
 				<ShellLayout>{children}</ShellLayout>
 			</SidebarProvider>
 			<Toaster
-				className="Toaster-style"
 				position="top-right"
 				offset={{
 					top: 120,

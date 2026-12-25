@@ -2,6 +2,7 @@
 
 import { Home, MessageCircle, Settings, User } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
 	Dialog,
 	DialogContent,
@@ -22,7 +23,6 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
 import { cn } from "@/lib/utils";
 
 const menuGroups = [
@@ -53,16 +53,16 @@ const menuGroups = [
 	},
 ];
 
+const isCurrent = (pathname: string | null, url: string) =>
+	url === "/"
+		? pathname === "/"
+		: pathname === url || Boolean(pathname?.startsWith(`${url}/`));
+
 export const AppSidebar = ({ className }: { className?: string }) => {
-	const { setSidebarOpen } = useApplicationContext();
+	const pathname = usePathname();
 	const { isMobile, setOpenMobile } = useSidebar();
 
-	const handleClick = () => {
-		if (isMobile) {
-			setOpenMobile(false);
-			setSidebarOpen(false);
-		}
-	};
+	const closeOnMobile = () => setOpenMobile(false);
 
 	return (
 		<Sidebar
@@ -71,28 +71,41 @@ export const AppSidebar = ({ className }: { className?: string }) => {
 			collapsible={isMobile ? "offcanvas" : "icon"}
 		>
 			<SidebarContent className="w-full overflow-x-hidden">
-				{menuGroups.map((group) => (
-					<SidebarGroup key={group.label} className="py-1">
-						<SidebarGroupLabel className="px-2 py-1 text-xs font-medium text-muted-foreground">
-							{group.label}
-						</SidebarGroupLabel>
+				<nav aria-label="Main">
+					{menuGroups.map((group) => (
+						<SidebarGroup key={group.label} className="py-1">
+							<SidebarGroupLabel className="px-2 py-1 text-xs font-medium text-muted-foreground">
+								{group.label}
+							</SidebarGroupLabel>
 
-						<SidebarGroupContent>
-							<SidebarMenu>
-								{group.items.map((item) => (
-									<SidebarMenuItem key={item.title}>
-										<SidebarMenuButton
-											render={<Link href={item.url} onClick={handleClick} />}
-										>
-											<item.icon />
-											<span>{item.title}</span>
-										</SidebarMenuButton>
-									</SidebarMenuItem>
-								))}
-							</SidebarMenu>
-						</SidebarGroupContent>
-					</SidebarGroup>
-				))}
+							<SidebarGroupContent>
+								<SidebarMenu>
+									{group.items.map((item) => {
+										const current = isCurrent(pathname, item.url);
+										return (
+											<SidebarMenuItem key={item.title}>
+												<SidebarMenuButton
+													isActive={current}
+													tooltip={item.title}
+													render={
+														<Link
+															href={item.url}
+															onClick={closeOnMobile}
+															aria-current={current ? "page" : undefined}
+														/>
+													}
+												>
+													<item.icon />
+													<span>{item.title}</span>
+												</SidebarMenuButton>
+											</SidebarMenuItem>
+										);
+									})}
+								</SidebarMenu>
+							</SidebarGroupContent>
+						</SidebarGroup>
+					))}
+				</nav>
 
 				<SidebarFooter className="mt-auto pb-4">
 					<Dialog>
