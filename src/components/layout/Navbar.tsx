@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { APP_NAME } from "@/lib/config";
 
 export const Navbar = ({ className }: { className?: string }) => {
 	return (
@@ -20,7 +21,7 @@ export const Navbar = ({ className }: { className?: string }) => {
 							alt=""
 						/>
 						<span className="self-center text-base sm:text-lg font-semibold whitespace-nowrap dark:text-white text-black">
-							AppName
+							{APP_NAME}
 						</span>
 					</Link>
 				</div>
