@@ -1,7 +1,6 @@
-button {
-	@apply cursor-pointer;
-}
-
-a {
-	@apply no-underline;
+/* Keep element rules in a layer: unlayered CSS overrides every Tailwind utility. */
+@layer base {
+	button {
+		cursor: pointer;
+	}
 }
